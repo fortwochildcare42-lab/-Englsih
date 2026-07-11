@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小6英語 総復習ドリル｜Be動詞・一般動詞・疑問詞</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Nunito','Hiragino Kaku Gothic Pro','Meiryo',sans-serif;background:#eef2ff;padding:16px;line-height:1.85;}
+
+/* ===== HERO ===== */
+.hero{background:linear-gradient(135deg,#4f46e5,#7c3aed,#db2777);border-radius:28px;padding:34px 20px 26px;text-align:center;margin-bottom:30px;box-shadow:0 10px 35px rgba(79,70,229,0.38);position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-40px;right:-40px;width:160px;height:160px;background:rgba(255,255,255,0.08);border-radius:50%;}
+.hero::after{content:'';position:absolute;bottom:-30px;left:-30px;width:120px;height:120px;background:rgba(255,255,255,0.08);border-radius:50%;}
+.hero h1{font-size:1.9em;font-weight:900;color:white;text-shadow:2px 2px 0 rgba(0,0,0,0.18);margin-bottom:8px;}
+.hero p{color:rgba(255,255,255,0.92);font-size:1em;font-weight:700;}
+.badges{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px;}
+.badge{background:rgba(255,255,255,0.22);color:white;padding:5px 16px;border-radius:20px;font-size:0.84em;font-weight:800;border:1.5px solid rgba(255,255,255,0.35);}
+
+/* ===== PROGRESS BAR ===== */
+.progress-wrap{background:white;border-radius:16px;padding:16px 22px;margin-bottom:26px;box-shadow:0 4px 16px rgba(0,0,0,0.07);}
+.progress-label{font-weight:800;color:#4f46e5;margin-bottom:8px;font-size:0.95em;}
+.progress-bar-bg{background:#e2e8f0;border-radius:10px;height:14px;overflow:hidden;}
+.progress-bar-fill{background:linear-gradient(90deg,#4f46e5,#7c3aed);height:100%;border-radius:10px;width:0%;transition:width 0.5s ease;}
+.progress-count{text-align:right;font-size:0.85em;color:#64748b;font-weight:700;margin-top:5px;}
+
+/* ===== SECTION ===== */
+.section{background:white;border-radius:24px;margin-bottom:28px;overflow:hidden;box-shadow:0 6px 22px rgba(0,0,0,0.08);}
+.sec-head{display:flex;align-items:center;gap:14px;padding:18px 24px;color:white;font-weight:900;font-size:1.12em;}
+.sec-head .num{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,0.25);display:flex;align-items:center;justify-content:center;font-size:1.2em;flex-shrink:0;}
+.s1 .sec-head{background:linear-gradient(135deg,#4f46e5,#7c3aed);}
+.s2 .sec-head{background:linear-gradient(135deg,#db2777,#f97316);}
+.s3 .sec-head{background:linear-gradient(135deg,#059669,#10b981);}
+.sec-body{padding:22px 24px 28px;}
+
+/* ===== GRAMMAR BOX ===== */
+.grammar-box{border-radius:14px;padding:16px 20px;margin-bottom:20px;border-left:5px solid;}
+.gb-blue{background:#eef2ff;border-color:#4f46e5;}
+.gb-pink{background:#fdf2f8;border-color:#db2777;}
+.gb-green{background:#ecfdf5;border-color:#059669;}
+.grammar-box .gb-title{font-weight:900;font-size:1em;margin-bottom:8px;color:#1e1b4b;}
+.grammar-box .gb-en{font-family:'Georgia',serif;color:#1e3a8a;font-size:1.03em;line-height:2;}
+.grammar-box table{width:100%;border-collapse:collapse;margin-top:6px;}
+.grammar-box td{padding:5px 12px;font-size:0.95em;}
+.grammar-box tr:nth-child(odd) td{background:rgba(79,70,229,0.06);border-radius:6px;}
+
+/* ===== QUESTION CARD ===== */
+.q-card{background:#f8faff;border-radius:16px;padding:18px;margin-bottom:18px;border:2px solid #e2e8f0;transition:all 0.2s;}
+.q-card:hover{border-color:#4f46e5;box-shadow:0 4px 14px rgba(79,70,229,0.12);}
+.q-num{display:inline-block;color:white;font-weight:900;font-size:0.82em;padding:4px 14px;border-radius:20px;margin-bottom:10px;}
+.qn-blue{background:linear-gradient(135deg,#4f46e5,#7c3aed);}
+.qn-pink{background:linear-gradient(135deg,#db2777,#f97316);}
+.qn-green{background:linear-gradient(135deg,#059669,#10b981);}
+
+.q-text{font-size:1.04em;font-weight:700;color:#1e293b;margin-bottom:12px;line-height:1.8;}
+.en{font-family:'Georgia',serif;color:#1e3a8a;}
+.blank{display:inline-block;min-width:70px;border-bottom:3px solid #4f46e5;text-align:center;color:#b91c1c;font-weight:900;margin:0 3px;}
+
+/* ===== CHOICES ===== */
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0 16px;}
+.ch{background:white;border:2.5px solid #e2e8f0;border-radius:12px;padding:10px 14px;cursor:pointer;font-family:inherit;font-size:0.96em;font-weight:700;color:#334155;transition:all 0.18s;text-align:left;}
+.ch:hover{border-color:#4f46e5;background:#eef2ff;transform:translateY(-2px);box-shadow:0 4px 10px rgba(79,70,229,0.15);}
+.ch.correct{border-color:#059669!important;background:#ecfdf5!important;color:#065f46!important;}
+.ch.wrong{border-color:#dc2626!important;background:#fef2f2!important;color:#991b1b!important;}
+
+/* ===== ANSWER BUTTON ===== */
+.ans-btn{display:inline-flex;align-items:center;gap:8px;border:none;padding:11px 24px;border-radius:24px;cursor:pointer;font-family:inherit;font-size:0.95em;font-weight:800;color:white;transition:all 0.22s;box-shadow:0 5px 14px rgba(0,0,0,0.16);}
+.ans-btn:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,0.2);}
+.ab-blue{background:linear-gradient(135deg,#4f46e5,#7c3aed);}
+.ab-pink{background:linear-gradient(135deg,#db2777,#f97316);}
+.ab-green{background:linear-gradient(135deg,#059669,#10b981);}
+
+/* ===== ANSWER BOX ===== */
+.answer{display:none;margin-top:14px;padding:16px 18px;border-radius:14px;background:linear-gradient(135deg,#f0fdf4,#ecfdf5);border-left:5px solid #10b981;}
+.answer.show{display:block;animation:popIn .3s ease;}
+@keyframes popIn{from{opacity:0;transform:scale(.95) translateY(-6px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.ans-ok{color:#b91c1c;font-size:1.06em;font-weight:900;margin-bottom:6px;}
+.ans-exp{color:#1e293b;font-size:0.94em;line-height:1.8;margin-top:6px;}
+.point{display:inline-block;background:#dcfce7;color:#166534;border-radius:7px;padding:2px 10px;font-weight:800;font-size:0.86em;margin-right:5px;}
+.warn{display:inline-block;background:#fef3c7;color:#92400e;border-radius:7px;padding:2px 10px;font-weight:800;font-size:0.86em;margin-right:5px;}
+
+/* ===== HINT BOX ===== */
+.hint{background:linear-gradient(135deg,#fefce8,#fff7ed);border:2px dashed #fbbf24;border-radius:12px;padding:12px 16px;margin:12px 0;font-size:0.93em;font-weight:700;color:#78350f;}
+.hint b{color:#b45309;}
+
+/* ===== WORD TABLE ===== */
+.wtable{width:100%;border-collapse:collapse;margin:12px 0;border-radius:12px;overflow:hidden;}
+.wtable th{background:#4f46e5;color:white;padding:9px 14px;font-size:0.9em;font-weight:800;}
+.wtable td{padding:8px 14px;border-bottom:1px solid #e2e8f0;font-size:0.93em;font-weight:700;}
+.wtable tr:last-child td{border-bottom:none;}
+.wtable tr:nth-child(even) td{background:#f8faff;}
+
+/* ===== CONVERSATION ===== */
+.conv{background:#f8f9ff;border-radius:14px;padding:16px;border:2px solid #e2e8f0;margin:12px 0;}
+.conv-line{display:flex;gap:10px;margin-bottom:12px;align-items:flex-start;}
+.conv-line:last-child{margin-bottom:0;}
+.cv-who{font-size:2em;flex-shrink:0;}
+.cv-txt{background:white;border-radius:0 13px 13px 13px;padding:10px 14px;font-weight:700;color:#1e293b;font-size:0.96em;line-height:1.65;border:2px solid #e2e8f0;flex:1;}
+
+/* ===== ILLUST ===== */
+.illust{display:flex;justify-content:center;align-items:center;gap:10px;font-size:2.2em;padding:14px;border-radius:16px;margin:16px 0;flex-wrap:wrap;}
+.il-blue{background:linear-gradient(135deg,#eef2ff,#ede9fe);}
+.il-pink{background:linear-gradient(135deg,#fdf2f8,#fff1f2);}
+.il-green{background:linear-gradient(135deg,#ecfdf5,#f0fdf4);}
+
+/* ===== GOAL BOX ===== */
+.goal-box{text-align:center;padding:30px 22px;background:linear-gradient(135deg,#fefce8,#fef3c7,#fde68a);border-radius:22px;margin-top:28px;box-shadow:0 6px 22px rgba(0,0,0,0.08);}
+.goal-box h2{font-size:1.6em;font-weight:900;color:#92400e;margin-bottom:10px;}
+.goal-box p{color:#78350f;font-weight:700;font-size:1em;line-height:1.8;}
+
+/* ===== FOOTER ===== */
+.footer{text-align:center;padding:20px;color:#94a3b8;font-size:0.88em;font-weight:700;margin-top:10px;}
+
+/* ===== SCORE ===== */
+.score-display{background:white;border-radius:14px;padding:14px 20px;margin-bottom:24px;box-shadow:0 4px 14px rgba(0,0,0,0.07);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.score-label{font-weight:800;color:#475569;font-size:0.95em;}
+.score-num{font-weight:900;font-size:1.4em;color:#4f46e5;}
+
+/* ===== SECTION TITLE EMOJI ===== */
+.sec-icon{font-size:1.3em;}
+
+@media(max-width:480px){
+  .hero h1{font-size:1.5em;}
+  .choices{grid-template-columns:1fr;}
+  .sec-body{padding:16px 16px 22px;}
+  .q-card{padding:14px;}
+}
+</style>
+</head>
+<body>
+
+<script>
+let answeredCount = 0;
+const totalQ = 30;
+
+function toggleAnswer(btn, id) {
+  const ans = document.getElementById(id);
+  if (ans.classList.contains('show')) {
+    ans.classList.remove('show');
+    btn.innerHTML = '🔍 こたえを見る';
+  } else {
+    if (!ans.dataset.counted) {
+      ans.dataset.counted = '1';
+      answeredCount++;
+      updateProgress();
+    }
+    ans.classList.add('show');
+    btn.innerHTML = '🙈 こたえを隠す';
+  }
+}
+
+function updateProgress() {
+  const pct = Math.round((answeredCount / totalQ) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressCount').textContent = answeredCount + ' / ' + totalQ + ' 問確認済み';
+  document.getElementById('scoreNum').textContent = answeredCount + ' / ' + totalQ;
+}
+
+function checkChoice(btn, correct) {
+  const card = btn.closest('.choices');
+  const btns = card.querySelectorAll('.ch');
+  btns.forEach(b => b.disabled = true);
+  if (btn.dataset.val === correct) {
+    btn.classList.add('correct');
+    btn.innerHTML = '⭕ ' + btn.textContent;
+  } else {
+    btn.classList.add('wrong');
+    btn.innerHTML = '❌ ' + btn.textContent;
+    btns.forEach(b => { if(b.dataset.val === correct) b.classList.add('correct'); });
+  }
+}
+</script>
+
+<!-- ===== HERO ===== -->
+<div class="hero">
+  <h1>🌟 小6英語 総復習ドリル 🌟</h1>
+  <p>Be動詞・一般動詞・疑問詞を完全マスターしよう！</p>
+  <div class="badges">
+    <span class="badge">📖 小学6年生レベル</span>
+    <span class="badge">🎯 全3章・合計30問</span>
+    <span class="badge">✅ クリックで答え表示</span>
+    <span class="badge">💡 くわしい解説つき</span>
+  </div>
+</div>
+
+<!-- ===== PROGRESS ===== -->
+<div class="progress-wrap">
+  <div class="progress-label">📊 進捗状況</div>
+  <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressFill"></div></div>
+  <div class="progress-count" id="progressCount">0 / 30 問確認済み</div>
+</div>
+
+<div class="score-display">
+  <span class="score-label">👀 確認した問題数</span>
+  <span class="score-num" id="scoreNum">0 / 30</span>
+</div>
+
+<!-- ============================================================ -->
+<!--  第1章: Be動詞                                                -->
+<!-- ============================================================ -->
+<div class="section s1">
+  <div class="sec-head">
+    <span class="num">1</span>
+    <span class="sec-icon">🔵</span>
+    第1章：Be動詞（am / is / are）をマスターしよう！
+  </div>
+  <div class="sec-body">
+
+    <div class="grammar-box gb-blue">
+      <div class="gb-title">📌 文法まとめ</div>
+      <div class="gb-en">
+        <table>
+          <tr><td>主語</td><td>Be動詞</td><td>例</td></tr>
+          <tr><td><b>I</b></td><td><b>am</b></td><td>I am Ken.</td></tr>
+          <tr><td><b>You</b></td><td><b>are</b></td><td>You are tall.</td></tr>
+          <tr><td><b>He / She / It</b></td><td><b>is</b></td><td>She is my sister.</td></tr>
+          <tr><td><b>We / They / 複数</b></td><td><b>are</b></td><td>They are students.</td></tr>
+        </table>
+        <br>
+        ❌ 否定文：<b>am not / is not（isn't）/ are not（aren't）</b><br>
+        ❓ 疑問文：<b>Am I ～? / Is he ～? / Are you ～?</b>
+      </div>
+    </div>
+
+    <div class="illust il-blue">🧑‍🎓 👩‍🏫 🏫 📚 ✏️ 🌍</div>
+
+    <!-- Q1 -->
+    <div class="q-card">
+      <span class="q-num qn-blue">問題 1-1</span>
+      <p class="q-text">（　）に入る正しいBe動詞を選ぼう！<br>
+      <span class="en">I (　　) a student. I (　　) 12 years old.</span></p>
+      <div class="choices">
+        <button class="ch" data-val="am" onclick="checkChoice(this,'am')">① am</button>
+        <button class="ch" data-val="is" onclick="checkChoice(this,'am')">② is</button>
+        <button class="ch" data-val="are" onclick="checkChoice(this,'am')">③ are</button>
+        <button class="ch" data-val="be" onclick="checkChoice(this,'am')">④ be</button>
+      </div>
+      <button class="ans-btn ab-blue" onclick="toggleAnswer(this,'a1')">🔍 こたえを見る</button>
+      <div class="answer" id="a1">
+        <div class="ans-ok">✅ 正解：am（両方とも am）</div>
+        <div class="ans-exp">
+          <span class="point">ルール</span> 主語が <b>I</b> のときは必ず <b>am</b> を使うよ！<br>
+          「私は生徒です。私は12歳です。」どちらも主語が I なので am が正解。
+        </div>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="q-card">
+      <span class="q-num qn-blue">問題 1-2</span>
+      <p class="q-text">（　）に入る正しいBe動詞を選ぼう！<br>
+      <span class="en">She (　　) my best friend. She (　　) very kind.</span></p>
+      <div class="choices">
+        <button class="ch" data-val="is" onclick="checkChoice(this,'is')">① am</button>
+        <button class="ch" data-val="is" onclick="checkChoice(this,'is')">② is</button>
+        <button class="ch" data-val="is" onclick="checkChoice(this,'is')">③ are</button>
+        <button class="ch" data-val="is" onclick="checkChoice(this,'is')">④ be</button>
+      </div>
+      <button class="ans-btn ab-blue" onclick="toggleAnswer(this,'a2')">🔍 こたえを見る</button>
+      <div class="answer" id="a2">
+        <div class="ans-ok">✅ 正解：is（両方とも is）</div>
+        <div class="ans-exp">
+          <span class="point">ルール</span> 主語が <b>He / She / It</b> のときは <b>is</b> を使うよ！<br>
+          She（彼女）は一人＝三人称単数 → is が正解。
+        </div>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="q-card">
+      <span class="q-num qn-blue">問題 1-3</span>
+      <p class="q-text">（　）に入る正しいBe動詞を選ぼう！<br>
+      <span class="en">Tom and Yuki (　　) classmates. They (　　) from Japan.</span></p>
+      <div class="choices">
+        <button class="ch" data-val="are" onclick="checkChoice(this,'are')">① am</button>
+        <button class="ch" data-val="are" onclick="checkChoice(this,'are')">② is</button>
+        <button class="ch" data-val="are" onclick="checkChoice(this,'are')">③ are</button>
+        <button class="ch" data-val="are" onclick="checkChoice(this,'are')">④ be</button>
+      </div>
+      <button class="ans-btn ab-blue" onclick="toggleAnswer(this,'a3')">🔍 こたえを見る</button>
+      <div class="answer" id="a3">
+        <div class="ans-ok">✅ 正解：are（両方とも are）</div>
+        <div class="ans-exp">
+          <span class="point">ルール</span> 主語が <b>複数（二人以上）</b> のときは <b>are</b> を使うよ！<br>
+          Tom と Yuki の二人 → They（複数） → are が正解。
+        </div>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="q-card">
+      <span class="q-num qn-blue">問題 1-4</span>
+      <p class="q-text">次の文を<b>否定文</b>に書き直すとき、（　）に入る語句は？<br>
+      <span class="en">He is a teacher.<br>→ He (　　) a teacher.</span></p>
+      <div class="choices">
+        <button class="ch" data-val="isn't" onclick="checkChoice(this,&quot;isn't&quot;)">① don't</button>
+        <button class="ch" data-val="isn't" onclick="checkChoice(this,&quot;isn't&quot;)">② doesn't</button>
+        <button class="ch" data-val="isn't" onclick="checkChoice(this,&quot;isn't&quot;)">③ isn't</button>
+        <button class="ch" data-val="isn't" onclick="checkChoice(this,&quot;isn't&quot;)">④ aren't</button>
+      </div>
+      <button class="ans-btn ab-blue" onclick="toggleAnswer(this,'a4')">🔍 こたえを見る</button>
+      <div class="answer" id="a4">
+        <div class="ans-ok">✅ 正解：isn't（= is not）</div>
+        <div class="ans-exp">
+          <span class="point">否定文のルール</span> Be動詞の後ろに <b>not</b> を置くだけ！<br>
+          is not → <b>isn't</b>（短縮形）<br>
+          <span class="warn">注意</span> don't / doesn't は一般動詞の否定に使う言葉。Be動詞には使わない！
+        </div>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="q-card">
+      <span class="q-num qn-blue">問題 1-5</span>
+      <p class="q-text">次の文を<b>疑問文</b>に書き直すとき、正しいものはどれ？<br>
+      <span class="en">You are from Osaka.</span></p>
+      <div class="choices">
+        <button class="ch" data-val="Are you from Osaka?" onclick="checkChoice(this,'Are you from Osaka?')">① Do you from Osaka?</button>
+        <button class="ch" data-val="Are you from Osaka?" onclick="checkChoice(this,'Are you from Osaka?')">② Are you from Osaka?</button>
+        <button class="ch" data-val="Are you from Osaka?" onclick="checkChoice(this,'Are you from Osaka?')">③ You are from Osaka?</button>
+        <button class="ch" data-val="Are you from Osaka?" onclick="checkChoice(this,'Are you from Osaka?')">④ Is you from Osaka?</button>
+      </div>
+      <button class="ans-btn ab-blue" onclick="toggleAnswer(this,'a5')">🔍 こたえを見る</button>
+      <div class="answer" id="a5">
+        <div class="ans-ok">✅ 正解：② Are you from Osaka?</div>
+        <div class="ans-exp">
+          <span class="point">疑問文のルール</span> Be動詞を文の<b>先頭</b>に移動させるだけ！<br>
+          You are ～. → <b>Are you ～?</b><br>
+          最後に「？」を忘れずに。答えるときは「Yes, I am. / No, I'm not.」
+        </div>
+      </div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="q-card">
+      <span class="q-num qn-blue">問題 1-6</span>
+      <p class="q-text">日本語の意味になるように（　）に入る語句を選ぼう！<br>
+      「あなたたちは野球チームのメンバーですか？」<br>
+      <span class="en">(　　) you members of the baseball team?</span></p>
+      <div class="choices">
+        <button class="ch" data-val="Are" onclick="checkChoice(this,'Are')">① Am</button>
+        <button class="ch" data-val="Are" onclick="checkChoice(this,'Are')">② Is</button>
+        <button class="ch" data-val="Are" onclick="checkChoice(this,'Are')">③ Are</button>
+        <button class="ch" data-val="Are" onclick="checkChoice(this,'Are')">④ Do</button>
+      </div>
+      <button class="ans-btn ab-blue" onclick="toggleAnswer(this,'a6')">🔍 こたえを見る</button>
+      <div class="answer" id="a6">
+        <div class="ans-ok">✅ 正解：③ Are</div>
+        <div class="ans-exp">
+          <span class="point">ポイント</span> 「あなたたち（you）」に対応するBe動詞は <b>are</b>。<br>
+          疑問文では先頭に出す → <b>Are you ～?</b><br>
+          答え方：Yes, we are. / No, we aren't.
+        </div>
+      </div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="q-card">
+      <span class="q-num qn-blue">問題 1-7</span>
+      <p class="q-text">次の英文の意味として正しいものを選ぼう！<br>
+      <span class="en">My cat is not big. It is small and cute.</span></p>
+      <div class="choices">
+        <button class="ch" data-val="b" onclick="checkChoice(this,'b')">① 私のネコは大きい。それはかわいい。</button>
+        <button class="ch" data-val="b" onclick="checkChoice(this,'b')">② 私のネコは大きくない。小さくてかわいい。</button>
+        <button class="ch" data-val="b" onclick="checkChoice(this,'b')">③ 私のネコは大きい。それは小さくてかわいい。</button>
+        <button class="ch" data-val="b" onclick="checkChoice(this,'b')">④ 私のネコはかわいくない。大きい。</button>
+      </div>
+      <button class="ans-btn ab-blue" onclick="toggleAnswer(this,'a7')">🔍 こたえを見る</button>
+      <div class="answer" id="a7">
+        <div class="ans-ok">✅ 正解：② 私のネコは大きくない。小さくてかわいい。</div>
+        <div class="ans-exp">
+          <span class="point">読み方</span>
+          <b>is not big</b> = 大きくない（否定）<br>
+          <b>It</b> = 前の文の My cat を指す<br>
+          <b>small and cute</b> = 小さくてかわいい<br>
+          not がついたら意味が反対になることを忘れずに！
+        </div>
+      </div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="q-card">
+      <span class="q-num qn-blue">問題 1-8</span>
+      <p class="q-text">【並べかえ】語句を正しい順に並べ、英文を完成させよう！<br>
+      「ケンは音楽部のメンバーですか？」<br>
+      <span class="en">[ Ken / is / member / a / of the music club / ? ]</span></p>
+      <button class="ans-btn ab-blue" onclick="toggleAnswer(this,'a8')">🔍 こたえを見る</button>
+      <div class="answer" id="a8">
+        <div class="ans-ok">✅ 正解：Is Ken a member of the music club?</div>
+        <div class="ans-exp">
+          <span class="point">並べかえのコツ</span><br>
+          疑問文 → Be動詞を先頭に！<br>
+          Ken（主語）の Be動詞は <b>is</b> → 先頭に出す<br>
+          Is + Ken + a member of the music club + ？
+        </div>
+      </div>
+    </div>
+
+    <!-- Q9 -->
+    <div class="q-card">
+      <span class="q-num qn-blue">問題 1-9</span>
+      <p class="q-text">次の会話の（　）に入る適切な文を選ぼう！<br>
+      <div class="conv">
+        <div class="conv-line"><span class="cv-who">👧</span><span class="cv-txt en">Are you good at cooking?</span></div>
+        <div class="conv-line"><span class="cv-who">👦</span><span class="cv-txt">(　　　　　　　)</span></div>
+      </div></p>
+      <div class="choices">
+        <button class="ch" data-val="a" onclick="checkChoice(this,'a')">① Yes, I do.</button>
+        <button class="ch" data-val="a" onclick="checkChoice(this,'a')">② Yes, I am.</button>
+        <button class="ch" data-val="a" onclick="checkChoice(this,'a')">③ Yes, I is.</button>
+        <button class="ch" data-val="a" onclick="checkChoice(this,'a')">④ Yes, you are.</button>
+      </div>
+      <button class="ans-btn ab-blue" onclick="toggleAnswer(this,'a9')">🔍 こたえを見る</button>
+      <div class="answer" id="a9">
+        <div class="ans-ok">✅ 正解：② Yes, I am.</div>
+        <div class="ans-exp">
+          <span class="point">Be動詞疑問文の答え方</span><br>
+          Are you ～? と聞かれたら → <b>Yes, I am.</b> / <b>No, I'm not.</b><br>
+          ① は一般動詞の答え方なので✖<br>
+          ④ は主語が間違い（自分のことを答えるので I を使う）
+        </div>
+      </div>
+    </div>
+
+    <!-- Q10 -->
+    <div class="q-card">
+      <span class="q-num qn-blue">問題 1-10</span>
+      <p class="q-text">【総合問題】日本語に合うように英文を完成させよう！<br>
+      「私たちは同じクラスではありません。」<br>
+      <span class="en">We (　　) in the same class.</span></p>
+      <div class="choices">
+        <button class="ch" data-val="aren't" onclick="checkChoice(this,&quot;aren't&quot;)">① don't</button>
+        <button class="ch" data-val="aren't" onclick="checkChoice(this,&quot;aren't&quot;)">② isn't</button>
+        <button class="ch" data-val="aren't" onclick="checkChoice(this,&quot;aren't&quot;)">③ aren't</button>
+        <button class="ch" data-val="aren't" onclick="checkChoice(this,&quot;aren't&quot;)">④ am not</button>
+      </div>
+      <button class="ans-btn ab-blue" onclick="toggleAnswer(this,'a10')">🔍 こたえを見る</button>
+      <div class="answer" id="a10">
+        <div class="ans-ok">✅ 正解：③ aren't（= are not）</div>
+        <div class="ans-exp">
+          <span class="point">ポイント</span> We（私たち）のBe動詞は <b>are</b>。<br>
+          否定文にするには are not → <b>aren't</b> を使う。<br>
+          ② isn't は He/She/It の否定。④ am not は I の否定。
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /sec-body -->
+</div><!-- /section s1 -->
+
+<!-- ============================================================ -->
+<!--  第2章: 一般動詞                                               -->
+<!-- ============================================================ -->
+<div class="section s2">
+  <div class="sec-head">
+    <span class="num">2</span>
+    <span class="sec-icon">🔴</span>
+    第2章：一般動詞をマスターしよう！
+  </div>
+  <div class="sec-body">
+
+    <div class="grammar-box gb-pink">
+      <div class="gb-title">📌 文法まとめ</div>
+      <div class="gb-en">
+        <table>
+          <tr><td>主語</td><td>動詞の形</td><td>否定</td></tr>
+          <tr><td><b>I / You / We / They（複数）</b></td><td>動詞そのまま</td><td><b>don't + 動詞</b></td></tr>
+          <tr><td><b>He / She / It（三単現）</b></td><td>動詞 + <b>s / es</b></td><td><b>doesn't + 動詞</b></td></tr>
+        </table>
+        <br>
+        ❓ 疑問文：<b>Do you ～? / Does he ～?</b><br>
+        ⭐ 三単現の s：play → plays / study → studies / watch → watches
+      </div>
+    </div>
+
+    <div class="illust il-pink">⚽ 🎵 📖 🍳 🏃 🎨 🐕</div>
+
+    <!-- Q11 -->
+    <div class="q-card">
+      <span class="q-num qn-pink">問題 2-1</span>
+      <p class="q-text">（　）に入る正しい動詞の形を選ぼう！<br>
+      <span class="en">She (　　) soccer every day.</span></p>
+      <div class="choices">
+        <button class="ch" data-val="plays" onclick="checkChoice(this,'plays')">① play</button>
+        <button class="ch" data-val="plays" onclick="checkChoice(this,'plays')">② plays</button>
+        <button class="ch" data-val="plays" onclick="checkChoice(this,'plays')">③ playing</button>
+        <button class="ch" data-val="plays" onclick="checkChoice(this,'plays')">④ played</button>
+      </div>
+      <button class="ans-btn ab-pink" onclick="toggleAnswer(this,'a11')">🔍 こたえを見る</button>
+      <div class="answer" id="a11">
+        <div class="ans-ok">✅ 正解：② plays</div>
+        <div class="ans-exp">
+          <span class="point">三単現のs</span> 主語が <b>He / She / It</b> のとき、一般動詞に <b>s</b> をつける！<br>
+          play → <b>plays</b><br>
+          She（彼女）は三人称単数 → plays が正解。
+        </div>
+      </div>
+    </div>
+
+    <!-- Q12 -->
+    <div class="q-card">
+      <span class="q-num qn-pink">問題 2-2</span>
+      <p class="q-text">（　）に入る正しい動詞の形を選ぼう！<br>
+      <span class="en">My brother (　　) music every night.</span></p>
+      <div class="choices">
+        <button class="ch" data-val="listens to" onclick="checkChoice(this,'listens to')">① listen to</button>
+        <button class="ch" data-val="listens to" onclick="checkChoice(this,'listens to')">② listens to</button>
+        <button class="ch" data-val="listens to" onclick="checkChoice(this,'listens to')">③ listening to</button>
+        <button class="ch" data-val="listens to" onclick="checkChoice(this,'listens to')">④ listened to</button>
+      </div>
+      <button class="ans-btn ab-pink" onclick="toggleAnswer(this,'a12')">🔍 こたえを見る</button>
+      <div class="answer" id="a12">
+        <div class="ans-ok">✅ 正解：② listens to</div>
+        <div class="ans-exp">
+          <span class="point">ポイント</span> My brother（私の兄）= He → 三単現 → <b>listens to</b><br>
+          listen to ～ = ～を聞く（to を忘れずに！）<br>
+          三単現の s は動詞 listen につける → listens
+        </div>
+      </div>
+    </div>
+
+    <!-- Q13 -->
+    <div class="q-card">
+      <span class="q-num qn-pink">問題 2-3</span>
+      <p class="q-text">（　）に入る正しい語句を選ぼう！（否定文）<br>
+      <span class="en">I (　　) vegetables. I don't like carrots.</span></p>
+      <div class="choices">
+        <button class="ch" data-val="don't like" onclick="checkChoice(this,&quot;don't like&quot;)">① don't like</button>
+        <button class="ch" data-val="don't like" onclick="checkChoice(this,&quot;don't like&quot;)">② doesn't like</button>
+        <button class="ch" data-val="don't like" onclick="checkChoice(this,&quot;don't like&quot;)">③ isn't like</button>
+        <button class="ch" data-val="don't like" onclick="checkChoice(this,&quot;don't like&quot;)">④ not like</button>
+      </div>
+      <button class="ans-btn ab-pink" onclick="toggleAnswer(this,'a13')">🔍 こたえを見る</button>
+      <div class="answer" id="a13">
+        <div class="ans-ok">✅ 正解：① don't like</div>
+        <div class="ans-exp">
+          <span class="point">否定文のルール</span> 主語が <b>I</b> → 一般動詞の否定 → <b>don't + 動詞の原形</b><br>
+          I don't like = 私は～が好きではない<br>
+          ② doesn't は He/She/It のときだけ使う。
+        </div>
+      </div>
+    </div>
+
+    <!-- Q14 -->
+    <div class="q-card">
+      <span class="q-num qn-pink">問題 2-4</span>
+      <p class="q-text">（　）に入る正しい語句を選ぼう！（三単現の否定）<br>
+      <span class="en">Hana (　　) English. She studies Japanese.</span></p>
+      <div class="choices">
+        <button class="ch" data-val="doesn't study" onclick="checkChoice(this,&quot;doesn't study&quot;)">① don't studies</button>
+        <button class="ch" data-val="doesn't study" onclick="checkChoice(this,&quot;doesn't study&quot;)">② doesn't studies</button>
+        <button class="ch" data-val="doesn't study" onclick="checkChoice(this,&quot;doesn't study&quot;)">③ doesn't study</button>
+        <button class="ch" data-val="doesn't study" onclick="checkChoice(this,&quot;doesn't study&quot;)">④ isn't study</button>
+      </div>
+      <button class="ans-btn ab-pink" onclick="toggleAnswer(this,'a14')">🔍 こたえを見る</button>
+      <div class="answer" id="a14">
+        <div class="ans-ok">✅ 正解：③ doesn't study</div>
+        <div class="ans-exp">
+          <span class="point">重要ルール</span> Hana = She → 三単現 → <b>doesn't + 動詞の原形</b><br>
+          <span class="warn">よくある間違い</span> doesn't の後ろは <b>必ず動詞の原形</b>（s をつけない！）<br>
+          ❌ doesn't studies → ✅ <b>doesn't study</b>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q15 -->
+    <div class="q-card">
+      <span class="q-num qn-pink">問題 2-5</span>
+      <p class="q-text">疑問文の（　）に入る語句を選ぼう！<br>
+      <span class="en">(　　) you like sports?</span></p>
+      <div class="choices">
+        <button class="ch" data-val="Do" onclick="checkChoice(this,'Do')">① Is</button>
+        <button class="ch" data-val="Do" onclick="checkChoice(this,'Do')">② Are</button>
+        <button class="ch" data-val="Do" onclick="checkChoice(this,'Do')">③ Do</button>
+        <button class="ch" data-val="Do" onclick="checkChoice(this,'Do')">④ Does</button>
+      </div>
+      <button class="ans-btn ab-pink" onclick="toggleAnswer(this,'a15')">🔍 こたえを見る</button>
+      <div class="answer" id="a15">
+        <div class="ans-ok">✅ 正解：③ Do</div>
+        <div class="ans-exp">
+          <span class="point">疑問文ルール</span> 主語が <b>you</b> → 一般動詞の疑問文 → <b>Do you ～?</b><br>
+          答え方：Yes, I do. / No, I don't.<br>
+          ④ Does は He/She/It のときだけ使う。
+        </div>
+      </div>
+    </div>
+
+    <!-- Q16 -->
+    <div class="q-card">
+      <span class="q-num qn-pink">問題 2-6</span>
+      <p class="q-text">疑問文の（　）に入る語句を選ぼう！<br>
+      <span class="en">(　　) your father cook dinner?</span></p>
+      <div class="choices">
+        <button class="ch" data-val="Does" onclick="checkChoice(this,'Does')">① Do</button>
+        <button class="ch" data-val="Does" onclick="checkChoice(this,'Does')">② Does</button>
+        <button class="ch" data-val="Does" onclick="checkChoice(this,'Does')">③ Is</button>
+        <button class="ch" data-val="Does" onclick="checkChoice(this,'Does')">④ Are</button>
+      </div>
+      <button class="ans-btn ab-pink" onclick="toggleAnswer(this,'a16')">🔍 こたえを見る</button>
+      <div class="answer" id="a16">
+        <div class="ans-ok">✅ 正解：② Does</div>
+        <div class="ans-exp">
+          <span class="point">ポイント</span> your father（お父さん）= He → 三単現 → <b>Does ～?</b><br>
+          <span class="warn">注意</span> Does のあとの動詞は <b>原形</b>（cooks → cook）<br>
+          答え方：Yes, he does. / No, he doesn't.
+        </div>
+      </div>
+    </div>
+
+    <!-- Q17 -->
+    <div class="q-card">
+      <span class="q-num qn-pink">問題 2-7</span>
+      <p class="q-text">三単現の<b>s</b>の形が正しいものを選ぼう！<br>
+      <span class="en">study（勉強する）の三単現の形は？</span></p>
+      <div class="choices">
+        <button class="ch" data-val="studies" onclick="checkChoice(this,'studies')">① studys</button>
+        <button class="ch" data-val="studies" onclick="checkChoice(this,'studies')">② studies</button>
+        <button class="ch" data-val="studies" onclick="checkChoice(this,'studies')">③ studyes</button>
+        <button class="ch" data-val="studies" onclick="checkChoice(this,'studies')">④ studing</button>
+      </div>
+      <button class="ans-btn ab-pink" onclick="toggleAnswer(this,'a17')">🔍 こたえを見る</button>
+      <div class="answer" id="a17">
+        <div class="ans-ok">✅ 正解：② studies</div>
+        <div class="ans-exp">
+          <span class="point">三単現 s のルール</span><br>
+          ふつう → + s（plays, likes）<br>
+          語尾が <b>子音 + y</b> → y を i に変えて + <b>es</b>（study → stud<b>ies</b>）<br>
+          語尾が ch/sh/s/x/o → + <b>es</b>（teach → teaches, watch → watches）
+        </div>
+      </div>
+    </div>
+
+    <!-- Q18 -->
+    <div class="q-card">
+      <span class="q-num qn-pink">問題 2-8</span>
+      <p class="q-text">【並べかえ】語句を正しい順に並べ、英文を完成させよう！<br>
+      「あなたのお母さんは何語を話しますか？（並べかえ答えあり）」<br>
+      <span class="en">[ your mother / does / speak / what language / ? ]</span></p>
+      <button class="ans-btn ab-pink" onclick="toggleAnswer(this,'a18')">🔍 こたえを見る</button>
+      <div class="answer" id="a18">
+        <div class="ans-ok">✅ 正解：What language does your mother speak?</div>
+        <div class="ans-exp">
+          <span class="point">語順のルール</span><br>
+          疑問詞 → Does / Do → 主語 → 動詞の原形 → ？<br>
+          What language + <b>does</b> + your mother + <b>speak</b> + ?<br>
+          your mother = She → Does を使う。speak は原形（speaksではない！）
+        </div>
+      </div>
+    </div>
+
+    <!-- Q19 -->
+    <div class="q-card">
+      <span class="q-num qn-pink">問題 2-9</span>
+      <p class="q-text">次の会話の（　）に入る適切な答えを選ぼう！<br>
+      <div class="conv">
+        <div class="conv-line"><span class="cv-who">👩</span><span class="cv-txt en">Does Riku play the guitar?</span></div>
+        <div class="conv-line"><span class="cv-who">👦</span><span class="cv-txt">(　　　　　　　). He plays the piano.</span></div>
+      </div></p>
+      <div class="choices">
+        <button class="ch" data-val="c" onclick="checkChoice(this,'c')">① Yes, he does.</button>
+        <button class="ch" data-val="c" onclick="checkChoice(this,'c')">② Yes, he is.</button>
+        <button class="ch" data-val="c" onclick="checkChoice(this,'c')">③ No, he doesn't.</button>
+        <button class="ch" data-val="c" onclick="checkChoice(this,'c')">④ No, he isn't.</button>
+      </div>
+      <button class="ans-btn ab-pink" onclick="toggleAnswer(this,'a19')">🔍 こたえを見る</button>
+      <div class="answer" id="a19">
+        <div class="ans-ok">✅ 正解：③ No, he doesn't.</div>
+        <div class="ans-exp">
+          <span class="point">読解のポイント</span><br>
+          「彼はピアノを弾く」と言っているので、ギターは弾かない → <b>No</b><br>
+          Does ～? の否定の答え → <b>No, he doesn't.</b><br>
+          ④ isn't はBe動詞の否定なので一般動詞には使えない。
+        </div>
+      </div>
+    </div>
+
+    <!-- Q20 -->
+    <div class="q-card">
+      <span class="q-num qn-pink">問題 2-10</span>
+      <p class="q-text">【総合問題】次の日本語を英語にしよう！<br>
+      「トムは毎朝朝ごはんを食べますか？」</p>
+      <div class="choices">
+        <button class="ch" data-val="b" onclick="checkChoice(this,'b')">① Do Tom eat breakfast every morning?</button>
+        <button class="ch" data-val="b" onclick="checkChoice(this,'b')">② Does Tom eat breakfast every morning?</button>
+        <button class="ch" data-val="b" onclick="checkChoice(this,'b')">③ Does Tom eats breakfast every morning?</button>
+        <button class="ch" data-val="b" onclick="checkChoice(this,'b')">④ Is Tom eat breakfast every morning?</button>
+      </div>
+      <button class="ans-btn ab-pink" onclick="toggleAnswer(this,'a20')">🔍 こたえを見る</button>
+      <div class="answer" id="a20">
+        <div class="ans-ok">✅ 正解：② Does Tom eat breakfast every morning?</div>
+        <div class="ans-exp">
+          <span class="point">チェックポイント</span><br>
+          Tom = He → 三単現 → <b>Does</b> を使う（①の Do は✖）<br>
+          Does のあとの動詞は <b>原形</b>（③の eats は✖）<br>
+          一般動詞の疑問文なので Is は✖（④は✖）
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /sec-body -->
+</div><!-- /section s2 -->
+
+<!-- ============================================================ -->
+<!--  第3章: 疑問詞                                                 -->
+<!-- ============================================================ -->
+<div class="section s3">
+  <div class="sec-head">
+    <span class="num">3</span>
+    <span class="sec-icon">🟢</span>
+    第3章：疑問詞をマスターしよう！
+  </div>
+  <div class="sec-body">
+
+    <div class="grammar-box gb-green">
+      <div class="gb-title">📌 疑問詞まとめ</div>
+      <div class="gb-en">
+        <table>
+          <tr><td><b>What</b></td><td>何・何の</td><td>What is this?</td></tr>
+          <tr><td><b>Who</b></td><td>だれ</td><td>Who is that?</td></tr>
+          <tr><td><b>When</b></td><td>いつ</td><td>When is your birthday?</td></tr>
+          <tr><td><b>Where</b></td><td>どこ</td><td>Where do you live?</td></tr>
+          <tr><td><b>Why</b></td><td>なぜ</td><td>Why do you like dogs?</td></tr>
+          <tr><td><b>How</b></td><td>どのように・どのくらい</td><td>How old are you?</td></tr>
+          <tr><td><b>Which</b></td><td>どちら・どれ</td><td>Which bag is yours?</td></tr>
+        </table>
+        <br>
+        ⭐ <b>語順：疑問詞 ＋ Do/Does/Be動詞 ＋ 主語 ＋ 動詞～?</b>
+      </div>
+    </div>
+
+    <div class="illust il-green">❓ 🗺️ 👤 📅 💡 🔎 🌏</div>
+
+    <!-- Q21 -->
+    <div class="q-card">
+      <span class="q-num qn-green">問題 3-1</span>
+      <p class="q-text">（　）に入る正しい疑問詞を選ぼう！<br>
+      <span class="en">(　　) is your name?<br>「あなたの名前は何ですか？」</span></p>
+      <div class="choices">
+        <button class="ch" data-val="What" onclick="checkChoice(this,'What')">① Who</button>
+        <button class="ch" data-val="What" onclick="checkChoice(this,'What')">② What</button>
+        <button class="ch" data-val="What" onclick="checkChoice(this,'What')">③ Where</button>
+        <button class="ch" data-val="What" onclick="checkChoice(this,'What')">④ When</button>
+      </div>
+      <button class="ans-btn ab-green" onclick="toggleAnswer(this,'a21')">🔍 こたえを見る</button>
+      <div class="answer" id="a21">
+        <div class="ans-ok">✅ 正解：② What</div>
+        <div class="ans-exp">
+          <span class="point">What = 何・何の</span><br>
+          What is your name? = あなたの名前は何ですか？<br>
+          答え方：My name is ～. / I'm ～.<br>
+          Who は「だれ」、Where は「どこ」、When は「いつ」。
+        </div>
+      </div>
+    </div>
+
+    <!-- Q22 -->
+    <div class="q-card">
+      <span class="q-num qn-green">問題 3-2</span>
+      <p class="q-text">（　）に入る正しい疑問詞を選ぼう！<br>
+      <span class="en">(　　) do you live?<br>「あなたはどこに住んでいますか？」</span></p>
+      <div class="choices">
+        <button class="ch" data-val="Where" onclick="checkChoice(this,'Where')">① What</button>
+        <button class="ch" data-val="Where" onclick="checkChoice(this,'Where')">② When</button>
+        <button class="ch" data-val="Where" onclick="checkChoice(this,'Where')">③ Where</button>
+        <button class="ch" data-val="Where" onclick="checkChoice(this,'Where')">④ Why</button>
+      </div>
+      <button class="ans-btn ab-green" onclick="toggleAnswer(this,'a22')">🔍 こたえを見る</button>
+      <div class="answer" id="a22">
+        <div class="ans-ok">✅ 正解：③ Where</div>
+        <div class="ans-exp">
+          <span class="point">Where = どこ</span><br>
+          Where do you live? = あなたはどこに住んでいますか？<br>
+          答え方：I live in ～（都市名など）.<br>
+          live in ～ = ～に住む（in を忘れずに！）
+        </div>
+      </div>
+    </div>
+
+    <!-- Q23 -->
+    <div class="q-card">
+      <span class="q-num qn-green">問題 3-3</span>
+      <p class="q-text">（　）に入る正しい疑問詞を選ぼう！<br>
+      <span class="en">(　　) is your birthday?<br>「あなたの誕生日はいつですか？」</span></p>
+      <div class="choices">
+        <button class="ch" data-val="When" onclick="checkChoice(this,'When')">① How</button>
+        <button class="ch" data-val="When" onclick="checkChoice(this,'When')">② Who</button>
+        <button class="ch" data-val="When" onclick="checkChoice(this,'When')">③ What</button>
+        <button class="ch" data-val="When" onclick="checkChoice(this,'When')">④ When</button>
+      </div>
+      <button class="ans-btn ab-green" onclick="toggleAnswer(this,'a23')">🔍 こたえを見る</button>
+      <div class="answer" id="a23">
+        <div class="ans-ok">✅ 正解：④ When</div>
+        <div class="ans-exp">
+          <span class="point">When = いつ</span><br>
+          When is your birthday? = あなたの誕生日はいつですか？<br>
+          答え方：My birthday is (on) ～（月と日）.<br>
+          例：My birthday is on March 15.
+        </div>
+      </div>
+    </div>
+
+    <!-- Q24 -->
+    <div class="q-card">
+      <span class="q-num qn-green">問題 3-4</span>
+      <p class="q-text">（　）に入る正しい疑問詞を選ぼう！<br>
+      <span class="en">(　　) is that woman? She is very tall.<br>「あの女性はだれですか？」</span></p>
+      <div class="choices">
+        <button class="ch" data-val="Who" onclick="checkChoice(this,'Who')">① What</button>
+        <button class="ch" data-val="Who" onclick="checkChoice(this,'Who')">② Who</button>
+        <button class="ch" data-val="Who" onclick="checkChoice(this,'Who')">③ Which</button>
+        <button class="ch" data-val="Who" onclick="checkChoice(this,'Who')">④ How</button>
+      </div>
+      <button class="ans-btn ab-green" onclick="toggleAnswer(this,'a24')">🔍 こたえを見る</button>
+      <div class="answer" id="a24">
+        <div class="ans-ok">✅ 正解：② Who</div>
+        <div class="ans-exp">
+          <span class="point">Who = だれ</span><br>
+          Who is that woman? = あの女性はだれですか？<br>
+          答え方：She is ～（名前や関係）.<br>
+          例：She is Ms. Yamada. She is my teacher.
+        </div>
+      </div>
+    </div>
+
+    <!-- Q25 -->
+    <div class="q-card">
+      <span class="q-num qn-green">問題 3-5</span>
+      <p class="q-text">（　）に入る正しい疑問詞を選ぼう！<br>
+      <span class="en">(　　) old are you?<br>「あなたは何歳ですか？」</span></p>
+      <div class="choices">
+        <button class="ch" data-val="How" onclick="checkChoice(this,'How')">① What</button>
+        <button class="ch" data-val="How" onclick="checkChoice(this,'How')">② Who</button>
+        <button class="ch" data-val="How" onclick="checkChoice(this,'How')">③ How</button>
+        <button class="ch" data-val="How" onclick="checkChoice(this,'How')">④ Where</button>
+      </div>
+      <button class="ans-btn ab-green" onclick="toggleAnswer(this,'a25')">🔍 こたえを見る</button>
+      <div class="answer" id="a25">
+        <div class="ans-ok">✅ 正解：③ How</div>
+        <div class="ans-exp">
+          <span class="point">How + 形容詞</span> = 「どのくらい～」<br>
+          How old = 何歳・どのくらいの年齢<br>
+          How tall = どのくらいの身長<br>
+          How many = いくつ　How much = いくら<br>
+          答え方：I am ～ years old.
+        </div>
+      </div>
+    </div>
+
+    <!-- Q26 -->
+    <div class="q-card">
+      <span class="q-num qn-green">問題 3-6</span>
+      <p class="q-text">（　）に入る正しい疑問詞を選ぼう！<br>
+      <span class="en">(　　) do you like math? Because it is fun!<br>「なぜ数学が好きなの？」</span></p>
+      <div class="choices">
+        <button class="ch" data-val="Why" onclick="checkChoice(this,'Why')">① When</button>
+        <button class="ch" data-val="Why" onclick="checkChoice(this,'Why')">② Where</button>
+        <button class="ch" data-val="Why" onclick="checkChoice(this,'Why')">③ Who</button>
+        <button class="ch" data-val="Why" onclick="checkChoice(this,'Why')">④ Why</button>
+      </div>
+      <button class="ans-btn ab-green" onclick="toggleAnswer(this,'a26')">🔍 こたえを見る</button>
+      <div class="answer" id="a26">
+        <div class="ans-ok">✅ 正解：④ Why</div>
+        <div class="ans-exp">
+          <span class="point">Why = なぜ・どうして</span><br>
+          Why do you like ～? = なぜ～が好きなの？<br>
+          答え方：<b>Because</b>（なぜなら）～. で答えるよ！<br>
+          Because it is fun! = なぜなら楽しいから！
+        </div>
+      </div>
+    </div>
+
+    <!-- Q27 -->
+    <div class="q-card">
+      <span class="q-num qn-green">問題 3-7</span>
+      <p class="q-text">次の答えに合う疑問文を選ぼう！<br>
+      <div class="conv">
+        <div class="conv-line"><span class="cv-who">👦</span><span class="cv-txt en">I go to school by bike.</span></div>
+      </div></p>
+      <div class="choices">
+        <button class="ch" data-val="c" onclick="checkChoice(this,'c')">① Where do you go to school?</button>
+        <button class="ch" data-val="c" onclick="checkChoice(this,'c')">② When do you go to school?</button>
+        <button class="ch" data-val="c" onclick="checkChoice(this,'c')">③ How do you go to school?</button>
+        <button class="ch" data-val="c" onclick="checkChoice(this,'c')">④ Why do you go to school?</button>
+      </div>
+      <button class="ans-btn ab-green" onclick="toggleAnswer(this,'a27')">🔍 こたえを見る</button>
+      <div class="answer" id="a27">
+        <div class="ans-ok">✅ 正解：③ How do you go to school?</div>
+        <div class="ans-exp">
+          <span class="point">by bike（自転車で）に注目！</span><br>
+          「方法・手段」を聞くのは <b>How</b>（どのようにして）<br>
+          by bike / by bus / on foot / by train など「手段」の答えには How を使う。<br>
+          How do you go to school? = どうやって学校へ行きますか？
+        </div>
+      </div>
+    </div>
+
+    <!-- Q28 -->
+    <div class="q-card">
+      <span class="q-num qn-green">問題 3-8</span>
+      <p class="q-text">（　）に入る正しい語句を選ぼう！<br>
+      <span class="en">(　　) subject does Yui like?<br>「ユイは何の教科が好きですか？」</span></p>
+      <div class="choices">
+        <button class="ch" data-val="What" onclick="checkChoice(this,'What')">① Who</button>
+        <button class="ch" data-val="What" onclick="checkChoice(this,'What')">② What</button>
+        <button class="ch" data-val="What" onclick="checkChoice(this,'What')">③ Which</button>
+        <button class="ch" data-val="What" onclick="checkChoice(this,'What')">④ How</button>
+      </div>
+      <button class="ans-btn ab-green" onclick="toggleAnswer(this,'a28')">🔍 こたえを見る</button>
+      <div class="answer" id="a28">
+        <div class="ans-ok">✅ 正解：② What</div>
+        <div class="ans-exp">
+          <span class="point">What + 名詞</span> = 「何の～」<br>
+          What subject = 何の教科<br>
+          What color / What sport / What food なども同じパターン！<br>
+          Yui = She → Does を使った疑問文になっているね。
+        </div>
+      </div>
+    </div>
+
+    <!-- Q29 -->
+    <div class="q-card">
+      <span class="q-num qn-green">問題 3-9</span>
+      <p class="q-text">【読解問題】次の会話を読んで、質問に答えよう！<br>
+      <div class="conv">
+        <div class="conv-line"><span class="cv-who">👧</span><span class="cv-txt en">Hi, Ken! What do you do after school?</span></div>
+        <div class="conv-line"><span class="cv-who">👦</span><span class="cv-txt en">I play basketball with my friends. It's a lot of fun!</span></div>
+        <div class="conv-line"><span class="cv-who">👧</span><span class="cv-txt en">Sounds great! Where do you play?</span></div>
+        <div class="conv-line"><span class="cv-who">👦</span><span class="cv-txt en">We play at the park near our school.</span></div>
+      </div>
+      <b>Q. Where does Ken play basketball?</b></p>
+      <div class="choices">
+        <button class="ch" data-val="b" onclick="checkChoice(this,'b')">① At school.</button>
+        <button class="ch" data-val="b" onclick="checkChoice(this,'b')">② At the park near school.</button>
+        <button class="ch" data-val="b" onclick="checkChoice(this,'b')">③ At the gym.</button>
+        <button class="ch" data-val="b" onclick="checkChoice(this,'b')">④ At home.</button>
+      </div>
+      <button class="ans-btn ab-green" onclick="toggleAnswer(this,'a29')">🔍 こたえを見る</button>
+      <div class="answer" id="a29">
+        <div class="ans-ok">✅ 正解：② At the park near school.</div>
+        <div class="ans-exp">
+          <span class="point">読解のコツ</span><br>
+          質問は <b>Where</b>（どこで）→ 場所を探す！<br>
+          「We play at the park near our school.」が答えの文<br>
+          near ～ = ～の近く　at the park = 公園で
+        </div>
+      </div>
+    </div>
+
+    <!-- Q30 -->
+    <div class="q-card">
+      <span class="q-num qn-green">問題 3-10</span>
+      <p class="q-text">【チャレンジ問題】次の英文を読んで、3つの質問に答えよう！<br>
+      <div class="conv" style="font-family:'Georgia',serif;font-size:1em;line-height:2;color:#1e3a8a;">
+        <p>My name is Sakura. I am 11 years old. I live in Kyoto with my family. I have one older brother. He is 14 years old. He plays basketball and studies English every day. My favorite subject is music. I can play the piano. I practice the piano for one hour every day because I want to be a pianist in the future.</p>
+      </div>
+      <br>
+      <b>Q1. How old is Sakura?</b><br>
+      <b>Q2. What does her brother do every day?</b><br>
+      <b>Q3. Why does Sakura practice the piano every day?</b></p>
+      <button class="ans-btn ab-green" onclick="toggleAnswer(this,'a30')">🔍 こたえを見る</button>
+      <div class="answer" id="a30">
+        <div class="ans-ok">✅ 正解と解説</div>
+        <div class="ans-exp">
+          <span class="point">Q1：How old is Sakura?</span><br>
+          👉 She is <b>11 years old</b>. （I am 11 years old. の文から）<br><br>
+          <span class="point">Q2：What does her brother do every day?</span><br>
+          👉 He <b>plays basketball and studies English</b> every day. （two things!）<br><br>
+          <span class="point">Q3：Why does Sakura practice the piano every day?</span><br>
+          👉 <b>Because she wants to be a pianist in the future.</b><br>（because I want to be a pianist の文から）<br><br>
+          <span class="warn">読解のコツ</span> 疑問詞（How/What/Why）から何を探すか決めて文を読もう！
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /sec-body -->
+</div><!-- /section s3 -->
+
+<!-- ===== GOAL BOX ===== -->
+<div class="goal-box">
+  <h2>🎉🏆 全30問チャレンジ完了！🏆🎉</h2>
+  <p>
+    Be動詞・一般動詞・疑問詞…<br>
+    全部わかったら小6英語は完璧だ！💪<br><br>
+    ⭐ まちがえた問題はもう一度チャレンジしてみよう！<br>
+    📖 わからない問題は解説をしっかり読もう！<br>
+    🚀 これができれば中学英語もバッチリだ！
+  </p>
+</div>
+
+<div class="footer">🌟 小6英語 総復習ドリル | Be動詞・一般動詞・疑問詞 🌟</div>
+
+</body>
+</html>
